@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="Imports Wizard Entry" name="http://blog.clement-combier.com/meta-organisation_ontology/ontologies/meta-organization/0.12.1" uri="file:/Users/clementcombier/Documents/Professionnel/UPPA/Ph.D./100-Thèse/Contribution%201/Meta-organisation/Modelisation/mo-ontology/ontology/meta-organization.rdf"/>
+    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public"/>
+</catalog>

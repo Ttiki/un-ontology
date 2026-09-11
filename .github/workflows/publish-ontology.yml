@@ -1,0 +1,45 @@
+name: Publish Ontology on Release
+
+on:
+  release:
+
+  workflow_dispatch:
+
+permissions:
+  contents: write  # Grant read and write access to the repository
+
+jobs:
+  copy-and-commit:
+    name: Copy and Commit RDF File
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout the repository
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Create the target directory and copy the file
+      - name: Copy RDF File
+        run: |
+          mkdir -p ./ontologies/unita
+          cp unita.rdf ./docs/ontologies/unita/unita.rdf
+
+      # Configure Git
+      - name: Configure Git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+
+      # Check if there are any changes to commit
+      - name: Check for Changes
+        id: git_status
+        run: |
+          git diff --quiet || echo "has_changes=true" >> $GITHUB_ENV
+
+      # Conditionally commit and push changes
+      - name: Commit and Push Changes
+        if: env.has_changes == 'true'
+        run: |
+          git add docs/ontologies/unita/unita.rdf
+          git commit -m "Copy unita.rdf to ./docs/ontologies/unita on release"
+          git push origin HEAD:refs/heads/main
